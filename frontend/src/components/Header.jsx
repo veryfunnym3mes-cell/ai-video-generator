@@ -1,62 +1,104 @@
 import React from 'react';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { useNavigate } from 'react-router-dom';
+import { FiLogOut, FiSettings, FiMenu, FiX } from 'react-icons/fi';
 import { useState } from 'react';
 
-const Header = ({ onNavigate }) => {
+const Header = () => {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="bg-gradient-to-r from-indigo-600 to-purple-700 text-white shadow-lg sticky top-0 z-50">
+    <header className="bg-white dark:bg-gray-800 shadow sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => onNavigate('home')}>
-          <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
-            <span className="font-bold text-indigo-600">🎬</span>
-          </div>
-          <h1 className="text-2xl font-bold">AI Video Generator</h1>
+        <div
+          className="flex items-center gap-2 cursor-pointer"
+          onClick={() => navigate('/')}
+        >
+          <div className="text-3xl">🎬</div>
+          <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            AI Video Generator
+          </h1>
         </div>
-        
+
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex gap-6">
+        <nav className="hidden md:flex gap-6 items-center">
           <button
-            onClick={() => onNavigate('home')}
-            className="hover:text-indigo-200 transition"
+            onClick={() => navigate('/')}
+            className="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
           >
-            Generate
+            Home
           </button>
           <button
-            onClick={() => onNavigate('library')}
-            className="hover:text-indigo-200 transition"
+            onClick={() => navigate('/gallery')}
+            className="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
           >
-            Library
+            Gallery
+          </button>
+          <button
+            onClick={() => navigate('/docs')}
+            className="text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+          >
+            Docs
+          </button>
+          <button
+            onClick={() => navigate('/settings')}
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition"
+          >
+            <FiSettings size={20} />
           </button>
         </nav>
 
         {/* Mobile Menu Button */}
-        <button className="md:hidden" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+        <button
+          className="md:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? (
+            <FiX size={24} className="text-gray-700 dark:text-gray-300" />
+          ) : (
+            <FiMenu size={24} className="text-gray-700 dark:text-gray-300" />
+          )}
         </button>
       </div>
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <nav className="md:hidden bg-indigo-700 px-4 py-4 space-y-2">
+        <nav className="md:hidden bg-white dark:bg-gray-800 border-t dark:border-gray-700 px-4 py-4 space-y-2">
           <button
             onClick={() => {
-              onNavigate('home');
+              navigate('/');
               setIsOpen(false);
             }}
-            className="block w-full text-left hover:text-indigo-200 transition"
+            className="block w-full text-left px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition"
           >
-            Generate
+            Home
           </button>
           <button
             onClick={() => {
-              onNavigate('library');
+              navigate('/gallery');
               setIsOpen(false);
             }}
-            className="block w-full text-left hover:text-indigo-200 transition"
+            className="block w-full text-left px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition"
           >
-            Library
+            Gallery
+          </button>
+          <button
+            onClick={() => {
+              navigate('/docs');
+              setIsOpen(false);
+            }}
+            className="block w-full text-left px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition"
+          >
+            Docs
+          </button>
+          <button
+            onClick={() => {
+              navigate('/settings');
+              setIsOpen(false);
+            }}
+            className="block w-full text-left px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition"
+          >
+            Settings
           </button>
         </nav>
       )}
